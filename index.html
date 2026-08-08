@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoElite</title>
+    <style>
+
+        /* — Reset básico — */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        img { max-width: 100%; height: auto; display: block; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background-color: #0d0d0d;
+        }
+
+        /* — Contenedor — */
+        .contenedor {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .contenedor { padding: 0 2rem; }
+        }
+
+        /* ====================================================
+           PARTE 1, 2, 3 Y 4: CABECERA Y MENÚ RESPONSIVE (NUEVO)
+           ==================================================== */
+        .cabecera {
+            background: #111111;
+            border-bottom: 1px solid #262626;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .cabecera-interior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #dc2626;
+            text-decoration: none;
+            z-index: 101;
+        }
+
+        /* PARTE 2: Ocultar checkbox */
+        .check-menu {
+            display: none;
+        }
+
+        /* PARTE 2: Botón Hamburguesa construido con 3 span */
+        .btn-hamburguesa {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .btn-hamburguesa span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* PARTE 2: Ocultar inicialmente menú en móvil */
+        .nav {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #111111;
+            border-bottom: 1px solid #262626;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out;
+        }
+
+        .nav-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        /* PARTE 3: Identidad visual (Hover en rojo marca) */
+        .nav-link:hover {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        /* PARTE 2: Submenú sin JS (Responsive) */
+        .submenu {
+            list-style: none;
+            background-color: #1a1a1a;
+            display: none;
+        }
+
+        .submenu a {
+            display: block;
+            padding: 0.5rem 1.5rem 0.5rem 2.5rem;
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .submenu a:hover {
+            color: #dc2626;
+        }
+
+        /* Desplegar submenú al pasar el cursor o hacer hover */
+        .has-submenu:hover .submenu {
+            display: block;
+        }
+
+        /* Desplegar menú al activar Checkbox (Truco CSS Hack) */
+        .check-menu:checked ~ .nav {
+            max-height: 450px;
+        }
+
+        /* PARTE 4: Animación del Botón Hamburguesa a la "X" */
+        .check-menu:checked ~ .btn-hamburguesa span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+            background-color: #dc2626; /* Cambio de color */
+        }
+
+        .check-menu:checked ~ .btn-hamburguesa span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .check-menu:checked ~ .btn-hamburguesa span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+            background-color: #dc2626; /* Cambio de color */
+        }
+
+        /* PARTE 2: Mantener menú visible en escritorio (Media Query >= 768px) */
+        @media (min-width: 768px) {
+            .btn-hamburguesa {
+                display: none; /* Ocultar hamburguesa en PC */
+            }
+
+            .nav {
+                position: static;
+                max-height: none;
+                overflow: visible;
+                background-color: transparent;
+                border-bottom: none;
+                width: auto;
+            }
+
+            .nav-lista {
+                flex-direction: row;
+                gap: 0.5rem;
+                padding: 0;
+            }
+
+            .nav-link {
+                border-radius: 6px;
+                padding: 0.5rem 0.85rem;
+            }
+
+            /* Submenú flotante en Escritorio */
+            .submenu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 180px;
+                border-radius: 6px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+                border: 1px solid #262626;
+            }
+
+            .submenu a {
+                padding: 0.6rem 1rem;
+            }
+        }
+
+        /* — Hero — */
+        .hero {
+            background: linear-gradient(135deg, #991b1b 0%, #000000 100%);
+            color: #fff;
+            text-align: center;
+            padding: clamp(3rem, 10vw, 6rem) 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.75rem, 5vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            background: #dc2626;
+            color: #ffffff;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: transform 0.15s, background 0.15s;
+        }
+
+        .btn-hero:hover { transform: translateY(-2px); background: #b91c1c; }
+
+        /* — Sección de tarjetas — */
+        .seccion {
+            padding: clamp(2rem, 6vw, 5rem) 0;
+            background-color: #0d0d0d;
+        }
+
+        .seccion-titulo {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .seccion-titulo h2 {
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .seccion-titulo p {
+            color: #a3a3a3;
+            font-size: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* Estilos de volteo de tarjeta (Flip) */
+        .tarjeta {
+            background-color: transparent;
+            height: 280px;
+            perspective: 1000px;
+            border: none;
+            padding: 0;
+        }
+
+        .tarjeta-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .tarjeta:hover .tarjeta-inner,
+        .tarjeta:focus .tarjeta-inner {
+            transform: rotateY(180deg);
+        }
+
+        .tarjeta-cara, .tarjeta-atras {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            border: 1px solid #262626;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tarjeta-cara {
+            background: #171717;
+            color: #fff;
+        }
+
+        .tarjeta-cara img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .tarjeta-atras {
+            background: #dc2626;
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+
+        .tarjeta-icono {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tarjeta h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tarjeta-cara h3 {
+            color: #ffffff;
+        }
+
+        .tarjeta-atras h3 {
+            color: #ffffff;
+            border-bottom: 1px solid #ffffff;
+            padding-bottom: 0.25rem;
+            width: 100%;
+        }
+
+        .tarjeta p { 
+            font-size: 0.9rem; 
+        }
+
+        .tarjeta-cara p {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .tarjeta-atras p {
+            color: #f5f5f5;
+            margin-top: 0.5rem;
+        }
+
+        /* — Footer — */
+        .pie {
+            background: #000000;
+            color: #a3a3a3;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.875rem;
+            border-top: 1px solid #262626;
+        }
+
+        .pie a { color: #dc2626; text-decoration: none; }
+        .pie a:hover { color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA DE LA PÁGINA -->
+    <header class="cabecera">
+        <div class="contenedor cabecera-interior">
+            <a href="/" class="logo">AutoElite</a>
+            
+            <!-- PARTE 1: Checkbox oculto para activar/desactivar menú en móvil -->
+            <input type="checkbox" id="check-menu" class="check-menu">
+            
+            <!-- PARTE 1: Botón hamburguesa con 3 líneas (span) -->
+            <label for="check-menu" class="btn-hamburguesa">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <!-- PARTE 1 y 2: Menú de navegación responsive con 6 opciones -->
+            <nav class="nav">
+                <ul class="nav-lista">
+                    <li class="nav-item"><a href="#" class="nav-link">Inicio</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Catálogo</a></li>
+                    <!-- Opciones nuevas agregadas sobre la temática -->
+                    <li class="nav-item"><a href="#" class="nav-link">Deportivos</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Clásicos</a></li>
+                    
+                    <!-- PARTE 2: Opción con Submenú sin JS -->
+                    <li class="nav-item has-submenu">
+                        <a href="#" class="nav-link">Servicios ▾</a>
+                        <ul class="submenu">
+                            <li><a href="#">Mantenimiento</a></li>
+                            <li><a href="#">Modificaciones</a></li>
+                            <li><a href="#">Diagnóstico</a></li>
+                        </ul>
+                    </li>
+                    
+                  
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Pasión por los Motores</h1>
+        <p>Los autos más icónicos de la historia reunidos en un solo lugar. Pasa el mouse sobre las tarjetas para descubrir sus detalles.</p>
+        <a href="#" class="btn-hero">Ver Catálogo</a>
+    </section>
+
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="seccion-titulo">
+                <h2>Modelos Destacados</h2>
+                <p>Haz clic o pasa el cursor sobre cada auto para ver sus especificaciones</p>
+            </div>
+            <div class="grid">
+                
+                <!-- Tarjeta 1: Chevrolet Impala 67 -->
+                <article class="tarjeta" tabindex="0">
+                    <div class="tarjeta-inner">
+                        <div class="tarjeta-cara">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIslfDLisXNn2tOXVSxHGHXsX0F80qIJxpLGyaDEIzRQ&s=10" alt="Chevrolet Impala 1967">
+                            <h3>Chevrolet Impala '67</h3>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <div class="tarjeta-icono">🚗</div>
+                            <h3>Chevrolet Impala '67</h3>
+                            <p>Motor V8 legendario de 6.5L. Un clásico musculoso americano reconocido por su elegancia, potencia y chasis extendido de colección.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2: Ford Mustang 2010 -->
+                <article class="tarjeta" tabindex="0">
+                    <div class="tarjeta-inner">
+                        <div class="tarjeta-cara">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5RgeYp3hcyEo-Pg-NK92WMix66dahQxbXOoVD-4DIiQ&s=10" alt="Ford Mustang 2010">
+                            <h3>Ford Mustang 2010</h3>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <div class="tarjeta-icono">🏎️</div>
+                            <h3>Ford Mustang 2010</h3>
+                            <p>Motor V8 4.6L con 315 HP. Diseño agresivo que heredó la esencia del Muscle Car tradicional adaptado a la era moderna.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3: Toyota Supra Naranja -->
+                <article class="tarjeta" tabindex="0">
+                    <div class="tarjeta-inner">
+                        <div class="tarjeta-cara">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaC8qcfl1UwFk7QtxXx0spERmvCiSLOXMoK0sH4ziDyA&s=10" alt="Toyota Supra">
+                            <h3>Toyota Supra MK4</h3>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <div class="tarjeta-icono">⚡</div>
+                            <h3>Toyota Supra</h3>
+                            <p>Emblemático tono anaranjado y motor 2JZ-GTE Biturbo. Ícono de la cultura tuning capaz de alcanzar cifras de potencia extremas.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 4: Porsche 911 -->
+                <article class="tarjeta" tabindex="0">
+                    <div class="tarjeta-inner">
+                        <div class="tarjeta-cara">
+                            <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=500" alt="Porsche 911">
+                            <h3>Porsche 911 GT3</h3>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <div class="tarjeta-icono">🏁</div>
+                            <h3>Porsche 911 GT3</h3>
+                            <p>Ingeniería alemana pura con motor bóxer de 6 cilindros. Diseñado para ofrecer máxima precisión y aceleración de pista.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 5: Dodge Challenger -->
+                <article class="tarjeta" tabindex="0">
+                    <div class="tarjeta-inner">
+                        <div class="tarjeta-cara">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEguccXLvCVp3Z1Eacp4icZ04jAYd1N5oe9iy80azB1A&s=10" alt="Dodge Challenger">
+                            <h3>Dodge Challenger</h3>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <div class="tarjeta-icono">🔥</div>
+                            <h3>Dodge Challenger SRT</h3>
+                            <p>Poderoso motor HEMI V8. Una bestia en el asfalto que destaca por su imponente sonido y aceleración en línea recta.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 6: Nissan GT-R -->
+                <article class="tarjeta" tabindex="0">
+                    <div class="tarjeta-inner">
+                        <div class="tarjeta-cara">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjpSugFmOhrIJIeqvOI6PbiYqy5xV7LNcWpEeC1TLn-Q&s=10" alt="Nissan GT-R">
+                            <h3>Nissan GT-R R35</h3>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <div class="tarjeta-icono">🏆</div>
+                            <h3>Nissan GT-R R35</h3>
+                            <p>Conocido como "Godzilla". Posee tracción total ATTESA y motor V6 Twin-Turbo de tracción integral imbatible.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="pie">
+        <p>&copy; 2026 AutoElite. Hecho con HTML y CSS puro. <a href="#">Política de privacidad</a></p>
+    </footer>
+
+</body>
+</html>
